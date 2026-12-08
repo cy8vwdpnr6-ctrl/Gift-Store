@@ -1,3 +1,6 @@
+فایل index.html را به‌طور کامل و آپدیت‌شده در یک بلاک کد قرار دادم. کافیست کل این کد را کپی کرده و در گیت‌هاب (فایل index.html) جایگزین کنی.
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -847,7 +850,6 @@ async function fetchNextPageFromServer() {
     const data = await response.json();
     if (data.status !== 'success' || !Array.isArray(data.data)) throw new Error(data.message || 'Failed to load gifts');
     
-    // فیلتر کردن و امن سازی دیتا
     const newGifts = data.data.map(gift => ({
       id: (gift.name || 'Gift') + (gift.link || Math.random()),
       name: gift.name || 'Gift',
@@ -1109,3 +1111,4 @@ initTonConnect().catch(e => console.error(e));
 </script>
 </body>
 </html>
+```
