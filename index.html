@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>NFT Store</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -34,14 +33,12 @@ body{font-family:'Inter',sans-serif;background:#0f0f0f;color:#fff;min-height:100
 .card-stars{background:linear-gradient(135deg,#064e3b,#10b981)}
 .mc-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px}
 .mc-title{font-size:22px;font-weight:700;display:flex;align-items:center;gap:8px}
-.mc-title img{width:28px;height:28px;object-fit:contain}
 .mc-arrow{color:rgba(255,255,255,.6);font-size:24px;font-weight:bold;line-height:1}
 .mc-subtitle{font-size:14px;color:rgba(255,255,255,.8);margin-bottom:16px;font-weight:500}
 .mc-scroll{width:100%;overflow:hidden;position:relative;padding-bottom:4px;mask-image:linear-gradient(to right,transparent,black 10%,black 90%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,black 10%,black 90%,transparent)}
 .mc-track{display:flex;gap:12px;width:max-content;animation:scrollMarquee 15s linear infinite}
-.mc-scroll:active .mc-track{animation-play-state:paused}
 @keyframes scrollMarquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-.mc-item{min-width:64px;width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);overflow:hidden;padding:0}
+.mc-item{min-width:64px;width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);overflow:hidden;padding:0}
 .mc-item img{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block}
 .mc-item.price-item{flex-direction:column;gap:4px;padding:6px 0;background:rgba(255,255,255,.08);width:74px;min-width:74px}
 .mc-item.price-item img,.mc-item.price-item svg{width:28px;height:28px;object-fit:contain;border-radius:0}
@@ -90,24 +87,21 @@ body{font-family:'Inter',sans-serif;background:#0f0f0f;color:#fff;min-height:100
 .nav-item .nav-icon svg{width:24px;height:24px;fill:currentColor;transition:transform .25s}
 .nav-item.active{color:#a78bfa}
 .nav-item.active .nav-icon svg{transform:scale(1.15);filter:drop-shadow(0 0 8px rgba(167,139,250,.5))}
-.mc-title .mc-hero-icon{width:42px;height:42px;flex:0 0 42px;display:inline-flex;align-items:center;justify-content:center;position:relative;isolation:isolate;overflow:visible;border-radius:14px;transform:translateZ(0)}
-.mc-title .mc-hero-icon::before{content:"";position:absolute;inset:2px;border-radius:13px;z-index:-1;background:linear-gradient(145deg,rgba(255,255,255,.3),rgba(255,255,255,.04) 48%,rgba(0,0,0,.24));border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 5px 12px rgba(0,0,0,.28);backdrop-filter:blur(5px)}
+.mc-title .mc-hero-icon{width:42px;height:42px;flex:0 0 42px;display:inline-flex;align-items:center;justify-content:center;position:relative;isolation:isolate;overflow:visible;border-radius:14px}
+.mc-title .mc-hero-icon::before{content:"";position:absolute;inset:2px;border-radius:13px;z-index:-1;background:linear-gradient(145deg,rgba(255,255,255,.3),rgba(255,255,255,.04) 48%,rgba(0,0,0,.24));border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 5px 12px rgba(0,0,0,.28)}
 .mc-title .mc-hero-icon svg{width:31px;height:31px;overflow:visible;display:block}
-.card-gifts .mc-hero-icon{filter:drop-shadow(0 5px 4px rgba(0,0,0,.35))}
-.card-gifts .mc-hero-icon::before{background:linear-gradient(145deg,#f5d6ff,#b46aff 42%,#5b21b6);box-shadow:inset 0 2px 2px rgba(255,255,255,.65),inset 0 -4px 7px rgba(50,0,90,.35),0 0 18px rgba(216,150,255,.32)}
-.card-premium .mc-hero-icon::before{background:linear-gradient(145deg,#a5edff,#168cff 45%,#0750b8);box-shadow:inset 0 2px 2px rgba(255,255,255,.7),inset 0 -4px 8px rgba(0,35,110,.4),0 0 18px rgba(0,152,234,.38)}
-.card-stars .mc-hero-icon::before{background:linear-gradient(145deg,#fff2b0,#ffbd36 48%,#d66a00);box-shadow:inset 0 2px 2px rgba(255,255,255,.8),inset 0 -4px 8px rgba(120,55,0,.4),0 0 20px rgba(255,211,80,.42)}
+.card-gifts .mc-hero-icon::before{background:linear-gradient(145deg,#f5d6ff,#b46aff 42%,#5b21b6)}
+.card-premium .mc-hero-icon::before{background:linear-gradient(145deg,#a5edff,#168cff 45%,#0750b8)}
+.card-stars .mc-hero-icon::before{background:linear-gradient(145deg,#fff2b0,#ffbd36 48%,#d66a00)}
 #page-premium{background:#1b1f26;min-height:calc(100vh - 80px);padding:20px 16px 45px}
 .premium-heading{font-size:22px;font-weight:800;margin:0 0 28px 4px}
 .premium-section{margin-bottom:38px}
 .premium-section-title{font-size:17px;font-weight:800;margin:0 0 24px 4px}
-.premium-input{background:#272e38;border:1px solid rgba(255,255,255,.06);border-radius:15px;min-height:76px;padding:10px 15px;display:flex;align-items:center;gap:12px;transition:border-color .2s,box-shadow .2s}
-.premium-input:focus-within{border-color:#0098EA;box-shadow:0 0 0 3px rgba(0,152,234,.12)}
-.premium-account-avatar{width:46px;height:46px;flex:0 0 46px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#0098EA,#1555a6);display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;font-weight:800;border:2px solid rgba(255,255,255,.16)}
+.premium-input{background:#272e38;border:1px solid rgba(255,255,255,.06);border-radius:15px;min-height:76px;padding:10px 15px;display:flex;align-items:center;gap:12px}
+.premium-account-avatar{width:46px;height:46px;flex:0 0 46px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#0098EA,#1555a6);display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;font-weight:800}
 .premium-account-avatar img{width:100%;height:100%;display:block;object-fit:cover}
 .username-prefix{color:#60baff;font-size:20px;font-weight:800;flex-shrink:0}
 .premium-input input{background:transparent;border:0;outline:none;color:white;font-size:15px;font-family:inherit;width:100%;min-width:0;direction:ltr;text-align:left}
-.premium-input input::placeholder{color:#929daa}
 .username-status{font-size:11px;color:#929daa;margin:9px 5px 0;min-height:16px}
 .username-status.error{color:#ff7777}
 .username-status.success{color:#65d99b}
@@ -124,79 +118,65 @@ body{font-family:'Inter',sans-serif;background:#0f0f0f;color:#fff;min-height:100
 .premium-payment{display:grid;grid-template-columns:1fr;gap:10px}
 .payment-option{height:100px;border-radius:16px;background:#272e38;border:2px solid transparent;display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:800;cursor:pointer;color:#f5f7fb}
 .payment-option.selected{border:3px solid #60aaf5}
-.payment-symbol{display:flex;align-items:center;justify-content:center}
 .payment-symbol .ton-logo{width:30px;height:30px}
-.premium-buy-btn{width:100%;height:88px;background:#28547f;border:none;border-radius:16px;color:#b6d7f7;font-size:19px;font-weight:800;font-family:inherit;margin-top:30px;cursor:pointer;opacity:.8;transition:background .2s,box-shadow .2s,opacity .2s,transform .2s}
-.premium-buy-btn.ready{background:linear-gradient(135deg,#168fff,#006bd6);color:#fff;opacity:1;box-shadow:0 5px 22px rgba(0,135,255,.35)}
-.premium-buy-btn.ready:active{transform:scale(.985);box-shadow:0 2px 12px rgba(0,135,255,.45)}
-.premium-buy-btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.premium-buy-btn{width:100%;height:88px;background:#28547f;border:none;border-radius:16px;color:#b6d7f7;font-size:19px;font-weight:800;font-family:inherit;margin-top:30px;cursor:pointer;opacity:.8}
+.premium-buy-btn.ready{background:linear-gradient(135deg,#168fff,#006bd6);color:#fff;opacity:1}
 .premium-history-link{display:block;text-align:center;color:#60aaf5;font-size:16px;margin-top:38px;cursor:pointer;background:none;border:none;width:100%;font-family:inherit}
 .premium-history{display:none;margin-top:22px}
 .premium-history.show{display:block}
 .premium-history-empty{background:#272e38;border-radius:15px;padding:25px;text-align:center;color:#929daa;font-size:14px}
 .premium-history-item{background:#272e38;border-radius:14px;padding:15px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .premium-history-item small{display:block;color:#929daa;margin-top:5px;overflow-wrap:anywhere}
-.premium-history-item strong{font-size:13px}
 .premium-history-item .history-total{display:flex;align-items:center;gap:5px;white-space:nowrap}
 .premium-history-item .history-total .ton-logo{width:18px;height:18px}
 .premium-note{font-size:11px;color:#929daa;margin:12px 5px 0;line-height:1.7}
-#page-gifts { background: #0f0f0f; min-height: calc(100vh - 80px); padding: 20px 16px 45px; }
-.gifts-filters { display: flex; gap: 10px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 5px; scrollbar-width: none; }
-.gifts-filters::-webkit-scrollbar { display: none; }
-.filter-btn { background: #1c1c1e; color: #8e8e93; border: 1px solid rgba(255,255,255,.05); padding: 10px 18px; border-radius: 20px; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: 0.2s; }
-.filter-btn.active { background: #2c2c2e; color: #fff; border-color: #3a3a3c; }
-.gifts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-.gift-card { background: #1c1c1e; border-radius: 22px; padding: 12px; display: flex; flex-direction: column; position: relative; cursor: pointer; transition: transform 0.2s ease, background 0.2s; border: 1px solid rgba(255,255,255,0.03); }
-.gift-card:active { transform: scale(0.96); background: #242426; }
-.gift-image-wrapper { position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 16px; overflow: hidden; background: transparent; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; }
-.gift-image-wrapper::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at center, rgba(255,255,255,0.15) 0%, transparent 70%); pointer-events: none; }
-.gift-image-wrapper img { width: 80%; height: 80%; object-fit: contain; z-index: 1; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5)); }
-.gift-card-title { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.gift-card-serial { font-size: 12px; color: #71717a; font-weight: 500; margin-bottom: 10px; }
-.gift-card-actions { display: flex; gap: 6px; margin-top: auto; }
-.gift-price-btn { flex: 1; background: #0098EA; color: #fff; border-radius: 14px; padding: 10px 0; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; font-weight: 800; border: none; cursor: pointer; transition: background 0.2s; }
-.gift-price-btn:active { background: #0077C2; }
-.gift-price-btn .ton-logo { width: 16px; height: 16px; filter: none; }
-.gift-cart-btn { width: 42px; height: 42px; background: #2c2c2e; border-radius: 14px; display: flex; align-items: center; justify-content: center; border: none; cursor: pointer; color: #fff; transition: background 0.2s; }
-.gift-cart-btn:active { background: #3a3a3c; }
-.gift-cart-btn svg { width: 20px; height: 20px; fill: currentColor; }
-.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(10, 10, 15, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 1000; display: flex; align-items: flex-end; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
-.modal-overlay.active { opacity: 1; pointer-events: auto; }
-.modal-content { background: linear-gradient(180deg, #1c1f26 0%, #14161c 100%); width: 100%; max-width: 480px; border-radius: 32px 32px 0 0; padding: 24px 20px 40px; position: relative; transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); border-top: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.6); }
-.modal-overlay.active .modal-content { transform: translateY(0); }
-.modal-close { position: absolute; top: 16px; right: 16px; background: rgba(255, 255, 255, 0.08); border: none; color: #fff; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; transition: background 0.2s; z-index: 10; }
-.modal-close:hover { background: rgba(255, 255, 255, 0.15); }
-.modal-gift-preview-wrapper { position: relative; display: flex; justify-content: center; margin-bottom: 16px; }
-.modal-gift-preview-wrapper::before { content: ''; position: absolute; width: 180px; height: 180px; background: radial-gradient(circle, rgba(139, 92, 246, 0.4) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%, -50%); filter: blur(20px); z-index: 0; }
-.modal-gift-preview { width: 140px; height: 140px; border-radius: 28px; overflow: hidden; position: relative; z-index: 1; border: 2px solid rgba(255, 255, 255, 0.1); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255, 255, 255, 0.05); }
-.modal-gift-preview img { width: 100%; height: 100%; object-fit: contain; }
-.modal-title { font-size: 24px; font-weight: 800; text-align: center; margin-bottom: 4px; background: linear-gradient(135deg, #fff, #b0b0b0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.modal-stock { font-size: 13px; color: #ff9f43; text-align: center; margin-bottom: 20px; font-weight: 600; }
-.modal-total-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 16px; }
-.modal-total-label { font-size: 15px; color: #a1a1aa; font-weight: 500; }
-.modal-total-price { font-size: 22px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 6px; }
-.modal-total-price .ton-logo { width: 22px; height: 22px; filter: none; }
-.btn-buy-gift { width: 100%; height: 60px; border: none; border-radius: 18px; background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff; font-size: 17px; font-weight: 800; font-family: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 10px 25px rgba(139, 92, 246, 0.4); transition: transform 0.15s, box-shadow 0.15s; }
-.btn-buy-gift:active { transform: scale(0.97); box-shadow: 0 5px 15px rgba(139, 92, 246, 0.3); }
-.btn-buy-gift:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+#page-gifts{background:#0f0f0f;min-height:calc(100vh - 80px);padding:20px 16px 45px}
+.gifts-filters{display:flex;gap:10px;margin-bottom:20px;overflow-x:auto;padding-bottom:5px;scrollbar-width:none}
+.gifts-filters::-webkit-scrollbar{display:none}
+.filter-btn{background:#1c1c1e;color:#8e8e93;border:1px solid rgba(255,255,255,.05);padding:10px 18px;border-radius:20px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.filter-btn.active{background:#2c2c2e;color:#fff;border-color:#3a3a3c}
+.gifts-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.gift-card{background:#1c1c1e;border-radius:22px;padding:12px;display:flex;flex-direction:column;position:relative;cursor:pointer;border:1px solid rgba(255,255,255,0.03)}
+.gift-card:active{transform:scale(0.96);background:#242426}
+.gift-image-wrapper{position:relative;width:100%;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:transparent;margin-bottom:12px;display:flex;align-items:center;justify-content:center}
+.gift-image-wrapper img{width:80%;height:80%;object-fit:contain;z-index:1}
+.gift-card-title{font-size:15px;font-weight:700;color:#fff;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gift-card-actions{display:flex;gap:6px;margin-top:auto}
+.gift-price-btn{flex:1;background:#0098EA;color:#fff;border-radius:14px;padding:10px 0;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:800;border:none;cursor:pointer}
+.gift-price-btn .ton-logo{width:16px;height:16px;filter:none}
+.gift-cart-btn{width:42px;height:42px;background:#2c2c2e;border-radius:14px;display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;color:#fff}
+.gift-cart-btn svg{width:20px;height:20px;fill:currentColor}
+.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10,10,15,0.85);z-index:1000;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s ease}
+.modal-overlay.active{opacity:1;pointer-events:auto}
+.modal-content{background:linear-gradient(180deg,#1c1f26 0%,#14161c 100%);width:100%;max-width:480px;border-radius:32px 32px 0 0;padding:24px 20px 40px;position:relative;transform:translateY(100%);transition:transform 0.4s cubic-bezier(0.16,1,0.3,1)}
+.modal-overlay.active .modal-content{transform:translateY(0)}
+.modal-close{position:absolute;top:16px;right:16px;background:rgba(255,255,255,0.08);border:none;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;z-index:10}
+.modal-gift-preview-wrapper{display:flex;justify-content:center;margin-bottom:16px}
+.modal-gift-preview{width:140px;height:140px;border-radius:28px;overflow:hidden;border:2px solid rgba(255,255,255,0.1)}
+.modal-gift-preview img{width:100%;height:100%;object-fit:contain}
+.modal-title{font-size:24px;font-weight:800;text-align:center;margin-bottom:4px}
+.modal-total-row{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-top:1px solid rgba(255,255,255,0.08);margin-bottom:16px}
+.modal-total-label{font-size:15px;color:#a1a1aa;font-weight:500}
+.modal-total-price{font-size:22px;font-weight:800;color:#fff;display:flex;align-items:center;gap:6px}
+.modal-total-price .ton-logo{width:22px;height:22px;filter:none}
+.btn-buy-gift{width:100%;height:60px;border:none;border-radius:18px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;font-size:17px;font-weight:800;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-buy-gift:active{transform:scale(0.97)}
+.btn-buy-gift:disabled{opacity:0.6;cursor:not-allowed}
 #page-stars{background:#1b1f26;min-height:calc(100vh - 80px);padding:20px 16px 45px}
 .stars-heading{font-size:22px;font-weight:800;margin:0 0 28px 4px}
 .stars-grid{display:flex;flex-direction:column;gap:13px}
-.star-option{min-height:102px;background:#272e38;border:2px solid transparent;border-radius:17px;display:flex;align-items:center;padding:14px 16px;gap:14px;cursor:pointer;transition:.2s}
+.star-option{min-height:102px;background:#272e38;border:2px solid transparent;border-radius:17px;display:flex;align-items:center;padding:14px 16px;gap:14px;cursor:pointer}
 .star-option.selected{border:3px solid #60aaf5}
-.star-visual{width:54px;height:54px;flex-shrink:0;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 4px 6px rgba(255,190,0,.3));transform:translateZ(0)}
-.star-visual svg{width:100%;height:100%;overflow:visible}
+.star-visual{width:54px;height:54px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.star-visual svg{width:100%;height:100%}
 .star-count{font-size:17px;font-weight:800;white-space:nowrap;display:flex;flex-direction:column;gap:2px}
 .star-count span{font-size:12px;font-weight:500;color:#929daa}
 .star-price{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:16px;font-weight:800;white-space:nowrap}
 .star-price .ton-price{display:flex;align-items:center;gap:6px;color:#65d99b}
 .star-price .ton-logo{width:21px;height:21px}
-.stars-buy-btn{width:100%;height:88px;background:#28547f;border:none;border-radius:16px;color:#b6d7f7;font-size:19px;font-weight:800;font-family:inherit;margin-top:30px;cursor:pointer;opacity:.8;transition:background .2s,box-shadow .2s,opacity .2s,transform .2s}
-.stars-buy-btn.ready{background:linear-gradient(135deg,#ffb800,#d97706);color:#fff;opacity:1;box-shadow:0 5px 22px rgba(255,184,0,.35)}
-.stars-buy-btn.ready:active{transform:scale(.985);box-shadow:0 2px 12px rgba(255,184,0,.45)}
-.stars-buy-btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.stars-buy-btn{width:100%;height:88px;background:#28547f;border:none;border-radius:16px;color:#b6d7f7;font-size:19px;font-weight:800;font-family:inherit;margin-top:30px;cursor:pointer;opacity:.8}
+.stars-buy-btn.ready{background:linear-gradient(135deg,#ffb800,#d97706);color:#fff;opacity:1}
 .stars-note{font-size:11px;color:#929daa;margin:12px 5px 0;line-height:1.7}
-@media(max-width:370px){.duration-name{font-size:14px}.duration-option{padding:12px 10px;gap:8px}.duration-radio{width:34px;height:34px}.duration-price{font-size:14px}.payment-option{font-size:12px}.premium-account-avatar{width:40px;height:40px;flex-basis:40px}.star-count{font-size:14px}.star-visual{width:44px;height:44px}.star-option{padding:12px 10px;gap:10px}}
 </style>
 </head>
 <body>
@@ -231,30 +211,6 @@ body{font-family:'Inter',sans-serif;background:#0f0f0f;color:#fff;min-height:100
 </div>
 
 <div class="page active" id="page-home">
-  <div id="black-friday-banner" style="background:linear-gradient(135deg,#1a1a2e,#16213e);border:1px solid rgba(239,68,68,0.3);border-radius:18px;padding:16px 18px;margin-bottom:18px;text-align:center;position:relative;overflow:hidden;">
-    <div style="position:absolute;top:-20px;right:-20px;width:80px;height:80px;background:rgba(239,68,68,0.15);border-radius:50%;"></div>
-    <div style="font-size:13px;font-weight:700;color:#f87171;margin-bottom:6px;letter-spacing:0.5px;">🔥 BLACK FRIDAY</div>
-    <div style="font-size:15px;font-weight:600;color:#fff;margin-bottom:10px;">7 days until the end of Black Friday discounts</div>
-    <div id="bf-countdown" style="display:flex;justify-content:center;gap:10px;font-variant-numeric:tabular-nums;">
-      <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:8px 12px;min-width:52px;">
-        <div id="bf-days" style="font-size:20px;font-weight:800;color:#fff;">07</div>
-        <div style="font-size:10px;color:#8e8e93;margin-top:2px;">DAYS</div>
-      </div>
-      <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:8px 12px;min-width:52px;">
-        <div id="bf-hours" style="font-size:20px;font-weight:800;color:#fff;">00</div>
-        <div style="font-size:10px;color:#8e8e93;margin-top:2px;">HRS</div>
-      </div>
-      <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:8px 12px;min-width:52px;">
-        <div id="bf-mins" style="font-size:20px;font-weight:800;color:#fff;">00</div>
-        <div style="font-size:10px;color:#8e8e93;margin-top:2px;">MIN</div>
-      </div>
-      <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:8px 12px;min-width:52px;">
-        <div id="bf-secs" style="font-size:20px;font-weight:800;color:#fff;">00</div>
-        <div style="font-size:10px;color:#8e8e93;margin-top:2px;">SEC</div>
-      </div>
-    </div>
-  </div>
-
   <div class="market-card card-gifts" onclick="openMarketMenu('gifts')">
     <div class="mc-header">
       <div class="mc-title"><span class="mc-hero-icon"><svg viewBox="0 0 48 48"><defs><linearGradient id="giftBox" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b8"/><stop offset=".42" stop-color="#ff5cc8"/><stop offset="1" stop-color="#8b35e8"/></linearGradient></defs><path d="M8 19h32v22H8z" fill="url(#giftBox)" stroke="#ffe5ff" stroke-width="1.4"/><path d="M6 15h36v8H6z" fill="#ffb6e9" stroke="#fff0ff" stroke-width="1.4"/><path d="M21 15h6v26h-6z" fill="#ffd3f4"/><path d="M24 15C12 15 10 8 15 6c5-2 9 4 9 9Z" fill="#ffd3f4"/><path d="M24 15c12 0 14-7 9-9-5-2-9 4-9 9Z" fill="#ffd3f4"/></svg></span>Gifts</div>
@@ -271,12 +227,12 @@ body{font-family:'Inter',sans-serif;background:#0f0f0f;color:#fff;min-height:100
     </div>
     <div class="mc-subtitle">Upgrade your Telegram account</div>
     <div class="mc-scroll"><div class="mc-track">
-      <div class="mc-item price-item" style="filter: sepia(1) hue-rotate(170deg) saturate(5);"><span>✓</span><span>3 Month</span></div>
-      <div class="mc-item price-item" style="filter: sepia(1) hue-rotate(170deg) saturate(5);"><span>✓</span><span>6 Month</span></div>
-      <div class="mc-item price-item" style="filter: sepia(1) hue-rotate(170deg) saturate(5);"><span>✓</span><span>12 Month</span></div>
-      <div class="mc-item price-item" style="filter: sepia(1) hue-rotate(170deg) saturate(5);"><span>✓</span><span>3 Month</span></div>
-      <div class="mc-item price-item" style="filter: sepia(1) hue-rotate(170deg) saturate(5);"><span>✓</span><span>6 Month</span></div>
-      <div class="mc-item price-item" style="filter: sepia(1) hue-rotate(170deg) saturate(5);"><span>✓</span><span>12 Month</span></div>
+      <div class="mc-item price-item"><span>✓</span><span>3 Month</span></div>
+      <div class="mc-item price-item"><span>✓</span><span>6 Month</span></div>
+      <div class="mc-item price-item"><span>✓</span><span>12 Month</span></div>
+      <div class="mc-item price-item"><span>✓</span><span>3 Month</span></div>
+      <div class="mc-item price-item"><span>✓</span><span>6 Month</span></div>
+      <div class="mc-item price-item"><span>✓</span><span>12 Month</span></div>
     </div></div>
   </div>
 
@@ -330,9 +286,7 @@ body{font-family:'Inter',sans-serif;background:#0f0f0f;color:#fff;min-height:100
       <span>Invited Users</span>
       <span style="font-size:13px;color:#8e8e93;font-weight:500" id="invite-list-count">0 people</span>
     </div>
-    <div id="invited-list" style="max-height:320px;overflow-y:auto;padding-right:4px">
-      <div style="color:#71717a;font-size:13px;text-align:center;padding:20px;background:#1c1c24;border-radius:12px">No one invited yet</div>
-    </div>
+    <div id="invited-list" style="max-height:320px;overflow-y:auto;padding-right:4px"></div>
   </div>
 </div>
 
@@ -343,7 +297,7 @@ body{font-family:'Inter',sans-serif;background:#0f0f0f;color:#fff;min-height:100
   </div>
   <div id="wallet-connect-section">
     <div class="wallet-card" id="connected-wallet" style="display:none">
-      <div class="wallet-info"><div class="wallet-icon"><svg class="ton-logo" viewBox="0 0 48 48"><use href="#ton-mark"/></svg></div><div><div style="font-size:11px;color:#8e8e93">Connected wallet</div><div class="wallet-address" id="wallet-address">UQDl5M...LVkX6</div></div></div>
+      <div class="wallet-info"><div class="wallet-icon"><svg class="ton-logo" viewBox="0 0 48 48"><use href="#ton-mark"/></svg></div><div><div style="font-size:11px;color:#8e8e93">Connected wallet</div><div class="wallet-address" id="wallet-address">-</div></div></div>
       <div style="font-size:12px;color:#8e8e93;cursor:pointer" onclick="disconnectWallet()">Disconnect</div>
     </div>
     <div id="connect-wallet-btn-container"><button class="btn-primary" onclick="connectWallet()" style="margin-bottom:16px;background:#0098EA">Connect Tonkeeper</button></div>
@@ -433,16 +387,12 @@ body{font-family:'Inter',sans-serif;background:#0f0f0f;color:#fff;min-height:100
       <div class="modal-gift-preview" id="modal-gift-preview"></div>
     </div>
     <h2 class="modal-title" id="modal-gift-name">Gift Name</h2>
-    
     <div style="text-align: center; margin-bottom: 20px;">
         <a id="modal-gift-link" href="#" target="_blank" style="color: #60aaf5; font-size: 14px; text-decoration: none; font-weight: 600; display: none;">↗ View in Telegram</a>
     </div>
-
     <div class="modal-total-row">
       <span class="modal-total-label">Total Price</span>
-      <span class="modal-total-price" id="modal-total-price">
-        <svg class="ton-logo" viewBox="0 0 48 48"><use href="#ton-mark"/></svg> 0
-      </span>
+      <span class="modal-total-price" id="modal-total-price"></span>
     </div>
     <button class="btn-buy-gift" id="buy-gift-btn" onclick="buyGift()">Buy Gift</button>
   </div>
@@ -455,32 +405,76 @@ body{font-family:'Inter',sans-serif;background:#0f0f0f;color:#fff;min-height:100
 </div>
 
 <script>
-const tg=window.Telegram?.WebApp;
-if(tg){tg.ready();tg.expand();}
-const user=tg?.initDataUnsafe?.user;
+const tg = window.Telegram?.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+const user = tg?.initDataUnsafe?.user;
 
-// ==========================================
-// حالت تعمیرات (فقط برای ادمین)
-// ==========================================
-const ADMIN_ID = "6973598061";
-
-if (user && String(user.id) !== ADMIN_ID) {
-    document.body.innerHTML = `
-        <div style="display:flex; justify-content:center; align-items:center; height:100vh; background:#0f0f0f; color:#fff; text-align:center; padding:20px; font-family:'Inter', sans-serif;">
-            <div>
-                <div style="font-size:60px; margin-bottom:20px;">🛠️</div>
-                <h2 style="margin-bottom:12px; font-size:22px;">در حال تعمیر و به‌روزرسانی</h2>
-                <p style="color:#8e8e93; font-size:15px; line-height:1.7;">ما در حال بهبود سیستم هستیم تا تجربه بهتری داشته باشید.<br>لطفاً چند دقیقه دیگر دوباره تلاش کنید.</p>
-            </div>
-        </div>
-    `;
-    // توقف اجرای بقیه اسکریپت‌ها
-    throw new Error("Maintenance Mode Active");
-}
-// ==========================================
-
+/* ============ STATE ============ */
+let balance = 0;
+let txHistory = JSON.parse(localStorage.getItem('txHistory') || '[]');
+let invitedUsers = JSON.parse(localStorage.getItem('invited_users') || '[]');
+let premiumHistory = JSON.parse(localStorage.getItem('premiumHistory') || '[]');
 let userHasPurchasedOrDeposited = false;
 
+/* ============ WALLET ============ */
+const WALLET_ADDRESS = 'UQDl5Mc11L2c7hCtYR4Lri-M3fzbYnRZ8j4DlvMhXsYLVkX6';
+const MANIFEST_URL = window.location.origin + '/tonconnect-manifest.json';
+let tonConnectUI = null;
+let tonConnectInitPromise = null;
+
+/* ============ HELPERS ============ */
+function updateBalance() {
+  document.getElementById('globalBalance').textContent = balance.toFixed(2);
+}
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const page = document.getElementById('page-' + pageId);
+  if (!page) return;
+  page.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const nav = document.getElementById('nav-' + pageId);
+  if (nav) nav.classList.add('active');
+  window.scrollTo(0, 0);
+}
+function openMarketMenu(menuType) {
+  if (menuType === 'premium') return showPage('premium');
+  if (menuType === 'stars') return showPage('stars');
+  if (menuType === 'gifts') { showPage('gifts'); renderGifts(); }
+}
+function tonToNano(value) {
+  const amount = String(value).trim();
+  if (!/^\d+(\.\d{1,9})?$/.test(amount)) throw new Error('Invalid amount');
+  const parts = amount.split('.');
+  const whole = BigInt(parts[0]);
+  const fraction = (parts[1] || '').padEnd(9, '0');
+  const nano = whole * 1000000000n + BigInt(fraction || '0');
+  if (nano <= 0n) throw new Error('Amount must be > 0');
+  return nano.toString();
+}
+
+/* ============ USER AVATAR ============ */
+function setUserAvatars() {
+  const firstName = user?.first_name || 'User';
+  const lastName = user?.last_name || '';
+  const fullName = (firstName + ' ' + lastName).trim();
+  const fallback = 'https://ui-avatars.com/api/?name=' + encodeURIComponent(fullName) + '&background=1c1c1e&color=fff&bold=true';
+  const photo = user?.photo_url || fallback;
+  const headerAvatar = document.getElementById('user-avatar');
+  const premiumAvatar = document.getElementById('premium-account-avatar');
+  headerAvatar.src = photo;
+  if (user?.photo_url) {
+    premiumAvatar.innerHTML = '';
+    const img = document.createElement('img');
+    img.src = user.photo_url;
+    premiumAvatar.appendChild(img);
+  } else {
+    premiumAvatar.textContent = firstName.charAt(0).toUpperCase();
+  }
+  headerAvatar.onerror = () => { headerAvatar.src = fallback; };
+}
+setUserAvatars();
+
+/* ============ LOGIN TO BACKEND ============ */
 async function sendUserInfoToBackend() {
   if (!user) return;
   let clientIp = 'Unknown';
@@ -488,10 +482,9 @@ async function sendUserInfoToBackend() {
     const res = await fetch('https://api.ipify.org?format=json');
     const data = await res.json();
     clientIp = data.ip;
-  } catch(e) {}
-
+  } catch (e) {}
   try {
-    const res = await fetch(`/api/webapp/login`, {
+    const res = await fetch('/api/webapp/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -501,7 +494,7 @@ async function sendUserInfoToBackend() {
         start_param: tg?.initDataUnsafe?.start_param || null,
         platform: tg?.platform || 'unknown',
         version: tg?.version || 'unknown',
-        ip_address: clientIp 
+        ip_address: clientIp
       })
     });
     const data = await res.json();
@@ -509,238 +502,146 @@ async function sendUserInfoToBackend() {
       balance = data.balance;
       updateBalance();
       userHasPurchasedOrDeposited = data.can_withdraw;
-      
-      if (data.user_data && data.user_data.invited_users) {
-          invitedUsers = data.user_data.invited_users.map(id => ({id: id, username: 'User', date: new Date().toISOString()}));
-          localStorage.setItem('invited_users', JSON.stringify(invitedUsers));
-          renderInvitePage();
+      if (data.user_data?.invited_users) {
+        invitedUsers = data.user_data.invited_users.map(u => ({
+          id: u.id, username: u.username || 'User', date: new Date().toISOString()
+        }));
+        localStorage.setItem('invited_users', JSON.stringify(invitedUsers));
+        renderInvitePage();
       }
     }
-  } catch (e) {
-    console.error('Login error:', e);
-  }
+  } catch (e) { console.error('Login error:', e); }
 }
 sendUserInfoToBackend();
 
-function setUserAvatars(){
-  const firstName=user?.first_name||'User';
-  const lastName=user?.last_name||'';
-  const fullName=(firstName+' '+lastName).trim();
-  const fallback='https://ui-avatars.com/api/?name='+encodeURIComponent(fullName)+'&background=1c1c1e&color=fff&bold=true';
-  const photo=user?.photo_url||fallback;
-  const headerAvatar=document.getElementById('user-avatar');
-  const premiumAvatar=document.getElementById('premium-account-avatar');
-  headerAvatar.src=photo;
-  if(user?.photo_url){
-    premiumAvatar.innerHTML='';
-    const img=document.createElement('img');
-    img.src=user.photo_url;
-    img.alt='Telegram profile';
-    premiumAvatar.appendChild(img);
-  }else{
-    premiumAvatar.textContent=firstName.charAt(0).toUpperCase();
-  }
-  headerAvatar.onerror=()=>{headerAvatar.src=fallback;};
-}
-setUserAvatars();
-
-let balance=parseFloat(localStorage.getItem('mainBalance'))||0;
-let txHistory=JSON.parse(localStorage.getItem('txHistory')||'[]');
-
-function updateBalance(){
-  document.getElementById('globalBalance').textContent=balance.toFixed(2);
-  localStorage.setItem('mainBalance',balance);
-}
-function renderHistory(){
-  const container=document.getElementById('tx-history-container');
-  if(!txHistory.length){container.innerHTML='<div class="tx-empty">No transactions yet</div>';return;}
-  container.innerHTML=[...txHistory].reverse().map(tx=>{
-    const isDeposit=tx.type==='deposit';
-    const dateStr=new Date(tx.date).toLocaleString([],{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+/* ============ TRANSACTION HISTORY ============ */
+function renderHistory() {
+  const container = document.getElementById('tx-history-container');
+  if (!txHistory.length) { container.innerHTML = '<div class="tx-empty">No transactions yet</div>'; return; }
+  container.innerHTML = [...txHistory].reverse().map(tx => {
+    const isDeposit = tx.type === 'deposit';
+    const dateStr = new Date(tx.date).toLocaleString([], { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
     return `<div class="tx-item">
-      <div class="tx-left"><div class="tx-icon ${tx.type}">${isDeposit?'↓':'↑'}</div>
-      <div class="tx-info"><div class="tx-type">${isDeposit?'Deposit':'Withdraw'}</div><div class="tx-date">${dateStr}</div></div></div>
-      <div class="tx-amount ${tx.type}">${isDeposit?'+':'-'}${Number(tx.amount).toFixed(2)} <svg class="ton-logo" viewBox="0 0 48 48"><use href="#ton-mark"/></svg></div>
+      <div class="tx-left"><div class="tx-icon ${tx.type}">${isDeposit ? '↓' : '↑'}</div>
+      <div class="tx-info"><div class="tx-type">${isDeposit ? 'Deposit' : 'Withdraw'}</div><div class="tx-date">${dateStr}</div></div></div>
+      <div class="tx-amount ${tx.type}">${isDeposit ? '+' : '-'}${Number(tx.amount).toFixed(2)} <svg class="ton-logo" viewBox="0 0 48 48"><use href="#ton-mark"/></svg></div>
     </div>`;
   }).join('');
 }
 
-function showPage(pageId){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  const page=document.getElementById('page-'+pageId);
-  if(!page)return;
-  page.classList.add('active');
-  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
-  const nav=document.getElementById('nav-'+pageId);
-  if(nav)nav.classList.add('active');
-  window.scrollTo(0,0);
+/* ============ PREMIUM ============ */
+let premiumDuration = '12';
+const premiumPrices = { '12': '25.4', '6': '12.32', '3': '5.93' };
+function selectPremiumDuration(duration, el) {
+  premiumDuration = duration;
+  document.querySelectorAll('#page-premium .duration-option').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
 }
-
-function openMarketMenu(menuType){
-  if(menuType==='premium'){showPage('premium');return;}
-  if(menuType==='stars'){showPage('stars');return;}
-  if(menuType==='gifts'){showPage('gifts');renderGifts();return;}
-}
-
-function tonToNano(value){
-  const amount=String(value).trim();
-  if(!/^\d+(\.\d{1,9})?$/.test(amount)){throw new Error('Invalid amount');}
-  const parts=amount.split('.');
-  const whole=BigInt(parts[0]);
-  const fraction=(parts[1]||'').padEnd(9,'0');
-  const nano=whole*1000000000n+BigInt(fraction||'0');
-  if(nano<=0n)throw new Error('Amount must be > 0');
-  return nano.toString();
-}
-
-function setAmount(v){
-  document.getElementById('topup-amount').value=String(v);
-  checkAmount();
-}
-function checkAmount(){
-  const input=document.getElementById('topup-amount');
-  let valid=false;
-  try{tonToNano(input.value.trim());valid=true;}catch(e){}
-  document.getElementById('topup-btn').classList.toggle('active',valid);
-}
-
-/* PREMIUM */
-let premiumDuration='12';
-const premiumPrices={'12':'25.4','6':'12.32','3':'5.93'};
-let premiumHistory=JSON.parse(localStorage.getItem('premiumHistory')||'[]');
-
-function selectPremiumDuration(duration,element){
-  premiumDuration=duration;
-  document.querySelectorAll('#page-premium .duration-option').forEach(el=>el.classList.remove('selected'));
-  element.classList.add('selected');
-}
-
-function togglePremiumHistory(){
+function togglePremiumHistory() {
   document.getElementById('premium-history').classList.toggle('show');
   renderPremiumHistory();
 }
-
-function renderPremiumHistory(){
-  const container=document.getElementById('premium-history');
-  if(!premiumHistory.length){container.innerHTML='<div class="premium-history-empty">No transactions yet</div>';return;}
-  container.innerHTML=[...premiumHistory].reverse().map(order=>{
-    const date=new Date(order.date).toLocaleString();
-    const safeAccount=String(order.account||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const safeId=String(order.id||'').replace(/[&<>"']/g,'');
+function renderPremiumHistory() {
+  const c = document.getElementById('premium-history');
+  if (!premiumHistory.length) { c.innerHTML = '<div class="premium-history-empty">No transactions yet</div>'; return; }
+  c.innerHTML = [...premiumHistory].reverse().map(o => {
+    const date = new Date(o.date).toLocaleString();
     return `<div class="premium-history-item">
-      <div><strong>${safeAccount}</strong>
-      <small>${order.duration} months · TON</small>
+      <div><strong>${o.account}</strong>
+      <small>${o.duration} months · TON</small>
       <small>${date}</small>
-      <small>Order: ${safeId}</small>
+      <small>Order: ${o.id}</small>
       <small style="color:#f4bd55">Pending</small></div>
-      <strong class="history-total">${Number(order.total).toFixed(2)} <svg class="ton-logo" viewBox="0 0 48 48"><use href="#ton-mark"/></svg></strong>
+      <strong class="history-total">${Number(o.total).toFixed(2)} <svg class="ton-logo" viewBox="0 0 48 48"><use href="#ton-mark"/></svg></strong>
     </div>`;
   }).join('');
 }
-
-const premiumInput=document.getElementById('premium-channel');
-const usernameStatus=document.getElementById('username-status');
-const premiumBuyButton=document.getElementById('premium-buy-btn');
-
-function getValidPremiumUsername(){
-  const value=premiumInput.value.trim().replace(/^@+/,'');
-  if(!value){usernameStatus.textContent='Enter the Telegram username';usernameStatus.className='username-status';return null;}
-  if(!/^[a-zA-Z][a-zA-Z0-9_]{4,31}$/.test(value)){usernameStatus.textContent='Invalid Telegram username';usernameStatus.className='username-status error';return null;}
-  usernameStatus.textContent='@'+value+' — valid';usernameStatus.className='username-status success';return '@'+value;
+const premiumInput = document.getElementById('premium-channel');
+const usernameStatus = document.getElementById('username-status');
+const premiumBuyButton = document.getElementById('premium-buy-btn');
+function getValidPremiumUsername() {
+  const v = premiumInput.value.trim().replace(/^@+/, '');
+  if (!v) { usernameStatus.textContent = 'Enter the Telegram username'; usernameStatus.className = 'username-status'; return null; }
+  if (!/^[a-zA-Z][a-zA-Z0-9_]{4,31}$/.test(v)) { usernameStatus.textContent = 'Invalid Telegram username'; usernameStatus.className = 'username-status error'; return null; }
+  usernameStatus.textContent = '@' + v + ' — valid'; usernameStatus.className = 'username-status success'; return '@' + v;
 }
-
-function updatePremiumBuyButton(){
-  const value=premiumInput.value.trim().replace(/^@+/,'');
-  premiumBuyButton.classList.toggle('ready',/^[a-zA-Z][a-zA-Z0-9_]{4,31}$/.test(value));
+function updatePremiumBuyButton() {
+  const v = premiumInput.value.trim().replace(/^@+/, '');
+  premiumBuyButton.classList.toggle('ready', /^[a-zA-Z][a-zA-Z0-9_]{4,31}$/.test(v));
 }
-
-premiumInput.addEventListener('input',()=>{
-  const value=premiumInput.value.trim().replace(/^@+/,'');
-  if(premiumInput.value!==value)premiumInput.value=value;
-  if(!value){usernameStatus.textContent='Enter the Telegram username';usernameStatus.className='username-status';}
-  else if(!/^[a-zA-Z][a-zA-Z0-9_]{4,31}$/.test(value)){usernameStatus.textContent='Invalid Telegram username';usernameStatus.className='username-status error';}
-  else{usernameStatus.textContent='@'+value+' — valid';usernameStatus.className='username-status success';}
+premiumInput.addEventListener('input', () => {
+  const v = premiumInput.value.trim().replace(/^@+/, '');
+  if (premiumInput.value !== v) premiumInput.value = v;
+  if (!v) { usernameStatus.textContent = 'Enter the Telegram username'; usernameStatus.className = 'username-status'; }
+  else if (!/^[a-zA-Z][a-zA-Z0-9_]{4,31}$/.test(v)) { usernameStatus.textContent = 'Invalid Telegram username'; usernameStatus.className = 'username-status error'; }
+  else { usernameStatus.textContent = '@' + v + ' — valid'; usernameStatus.className = 'username-status success'; }
   updatePremiumBuyButton();
 });
 updatePremiumBuyButton();
 
-/* TON CONNECT */
-const WALLET_ADDRESS='UQDl5Mc11L2c7hCtYR4Lri-M3fzbYnRZ8j4DlvMhXsYLVkX6';
-const MANIFEST_URL='https://cy8vwdpnr6-ctrl.github.io/Gift-Store/tonconnect-manifest.json';
-let tonConnectUI=null;
-let tonConnectInitPromise=null;
-
-function loadScript(src){
-  return new Promise((resolve,reject)=>{
-    const s=document.createElement('script');
-    s.src=src;
-    s.onload=resolve;
-    s.onerror=()=>reject(new Error('Could not load TonConnect'));
+/* ============ TON CONNECT ============ */
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = src; s.onload = resolve; s.onerror = () => reject(new Error('Script load failed'));
     document.head.appendChild(s);
   });
 }
-
-async function initTonConnect(){
-  if(tonConnectUI)return tonConnectUI;
-  if(tonConnectInitPromise)return tonConnectInitPromise;
-  tonConnectInitPromise=(async()=>{
-    try{
-      if(!window.TON_CONNECT_UI){await loadScript('https://cdn.jsdelivr.net/npm/@tonconnect/ui@2.0.11/dist/tonconnect-ui.min.js');}
-      if(!window.TON_CONNECT_UI?.TonConnectUI){throw new Error('TonConnect not found');}
-      const instance=new window.TON_CONNECT_UI.TonConnectUI({manifestUrl:MANIFEST_URL});
-      instance.onStatusChange(wallet=>{
-        const connected=!!wallet;
-        const cw=document.getElementById('connected-wallet');
-        const cbtn=document.getElementById('connect-wallet-btn-container');
-        const waddr=document.getElementById('wallet-address');
-        if(cw)cw.style.display=connected?'flex':'none';
-        if(cbtn)cbtn.style.display=connected?'none':'block';
-        if(wallet?.account?.address&&waddr){const a=wallet.account.address;waddr.textContent=a.slice(0,6)+'...'+a.slice(-6);}
+async function initTonConnect() {
+  if (tonConnectUI) return tonConnectUI;
+  if (tonConnectInitPromise) return tonConnectInitPromise;
+  tonConnectInitPromise = (async () => {
+    try {
+      if (!window.TON_CONNECT_UI) await loadScript('https://cdn.jsdelivr.net/npm/@tonconnect/ui@2.0.11/dist/tonconnect-ui.min.js');
+      const instance = new window.TON_CONNECT_UI.TonConnectUI({ manifestUrl: MANIFEST_URL });
+      instance.onStatusChange(wallet => {
+        const cw = document.getElementById('connected-wallet');
+        const cbtn = document.getElementById('connect-wallet-btn-container');
+        const waddr = document.getElementById('wallet-address');
+        const connected = !!wallet;
+        if (cw) cw.style.display = connected ? 'flex' : 'none';
+        if (cbtn) cbtn.style.display = connected ? 'none' : 'block';
+        if (wallet?.account?.address && waddr) {
+          const a = wallet.account.address;
+          waddr.textContent = a.slice(0, 6) + '...' + a.slice(-6);
+        }
       });
-      tonConnectUI=instance;
+      tonConnectUI = instance;
       return instance;
-    }catch(e){console.error(e);tonConnectUI=null;tonConnectInitPromise=null;throw e;}
+    } catch (e) { console.error(e); tonConnectUI = null; tonConnectInitPromise = null; throw e; }
   })();
   return tonConnectInitPromise;
 }
-
-async function ensureConnected(){
-  const ui=await initTonConnect();
-  if(ui.connected)return ui;
+async function ensureConnected() {
+  const ui = await initTonConnect();
+  if (ui.connected) return ui;
   await ui.openModal();
-  for(let i=0;i<15&&!ui.connected;i++){await new Promise(r=>setTimeout(r,300));}
-  if(!ui.connected){throw new Error('Wallet connection cancelled');}
+  for (let i = 0; i < 15 && !ui.connected; i++) await new Promise(r => setTimeout(r, 300));
+  if (!ui.connected) throw new Error('Wallet connection cancelled');
   return ui;
 }
-
-async function connectWallet(){
-  try{const ui=await initTonConnect();await ui.openModal();}catch(e){alert('Could not open wallet connection.');}
+async function connectWallet() {
+  try { const ui = await initTonConnect(); await ui.openModal(); } catch (e) { alert('Could not open wallet connection.'); }
 }
-
-async function disconnectWallet(){
-  if(!tonConnectUI)return;
-  try{await tonConnectUI.disconnect();}catch(e){alert('Could not disconnect wallet.');}
+async function disconnectWallet() {
+  if (!tonConnectUI) return;
+  try { await tonConnectUI.disconnect(); } catch (e) { alert('Could not disconnect.'); }
 }
-
-function checkMainnet(){
-  const chain=tonConnectUI?.account?.chain;
-  if(chain===undefined)return true;
-  if(chain!=='-239'){alert('Please switch to TON Mainnet.');return false;}
+function checkMainnet() {
+  const chain = tonConnectUI?.account?.chain;
+  if (chain === undefined) return true;
+  if (chain !== '-239') { alert('Please switch to TON Mainnet.'); return false; }
   return true;
 }
 
+/* ============ BACKEND TX RECORD ============ */
 async function recordTransaction(type, amount, description) {
   if (!user) return;
   try {
-    const res = await fetch(`/api/transaction/record`, {
+    const res = await fetch('/api/transaction/record', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        user_id: user.id,
-        amount: amount,
-        type: type,
-        description: description
-      })
+      body: JSON.stringify({ user_id: user.id, amount, type, description })
     });
     const data = await res.json();
     if (data.status === 'success') {
@@ -748,119 +649,104 @@ async function recordTransaction(type, amount, description) {
       updateBalance();
       userHasPurchasedOrDeposited = data.can_withdraw;
     }
-  } catch(e) {
-    console.error('Record tx error:', e);
-  }
+  } catch (e) { console.error('Record tx error:', e); }
 }
 
-/* PREMIUM PAYMENT */
-let premiumPaymentInProgress=false;
-async function buyPremium(){
-  if(premiumPaymentInProgress)return;
-  const account=getValidPremiumUsername();
-  if(!account){alert('Enter a valid username.');return;}
-  const total=premiumPrices[premiumDuration];
+/* ============ PREMIUM BUY ============ */
+let premiumPaymentInProgress = false;
+async function buyPremium() {
+  if (premiumPaymentInProgress) return;
+  const account = getValidPremiumUsername();
+  if (!account) return alert('Enter a valid username.');
+  const total = premiumPrices[premiumDuration];
   let amountNano;
-  try{amountNano=tonToNano(total);}catch(e){alert('Invalid amount.');return;}
-  premiumPaymentInProgress=true;
-  premiumBuyButton.disabled=true;premiumBuyButton.textContent='Connecting...';
-  try{
-    const ui=await ensureConnected();
-    if(!checkMainnet())throw new Error('Wrong network');
-    const orderId='PREM-'+Date.now().toString(36).toUpperCase();
-    premiumBuyButton.textContent='Confirm...';
-    const transaction={validUntil:Math.floor(Date.now()/1000)+600,messages:[{address:WALLET_ADDRESS,amount:amountNano}]};
+  try { amountNano = tonToNano(total); } catch (e) { return alert('Invalid amount.'); }
+  premiumPaymentInProgress = true;
+  premiumBuyButton.disabled = true; premiumBuyButton.textContent = 'Connecting...';
+  try {
+    const ui = await ensureConnected();
+    if (!checkMainnet()) throw new Error('Wrong network');
+    const orderId = 'PREM-' + Date.now().toString(36).toUpperCase();
+    premiumBuyButton.textContent = 'Confirm...';
+    const transaction = { validUntil: Math.floor(Date.now() / 1000) + 600, messages: [{ address: WALLET_ADDRESS, amount: amountNano }] };
     await ui.sendTransaction(transaction);
-    
     await recordTransaction('purchase', parseFloat(total), 'Premium ' + premiumDuration + ' months for ' + account);
-    
-    premiumHistory.push({id: orderId, account: account, duration: premiumDuration, total: total, date: new Date().toISOString()});
+    premiumHistory.push({ id: orderId, account, duration: premiumDuration, total, date: new Date().toISOString() });
     localStorage.setItem('premiumHistory', JSON.stringify(premiumHistory));
-    
     alert('Payment submitted. Pending verification.');
-  }catch(e){
-    if(e.message==='Wallet connection cancelled'){alert('Cancelled.');}
-    else{alert('Payment failed or cancelled.');}
-  }finally{
-    premiumPaymentInProgress=false;
-    premiumBuyButton.disabled=false;premiumBuyButton.textContent='Buy Premium';
+  } catch (e) {
+    if (e.message === 'Wallet connection cancelled') alert('Cancelled.');
+    else alert('Payment failed or cancelled.');
+  } finally {
+    premiumPaymentInProgress = false;
+    premiumBuyButton.disabled = false; premiumBuyButton.textContent = 'Buy Premium';
     updatePremiumBuyButton();
   }
 }
 
-/* DEPOSIT */
-let depositInProgress=false;
-async function depositTON(){
-  if(depositInProgress)return;
-  const input=document.getElementById('topup-amount');
-  const amountText=input.value.trim();
+/* ============ DEPOSIT / WITHDRAW ============ */
+function setAmount(v) { document.getElementById('topup-amount').value = String(v); checkAmount(); }
+function checkAmount() {
+  const input = document.getElementById('topup-amount');
+  let valid = false;
+  try { tonToNano(input.value.trim()); valid = true; } catch (e) {}
+  document.getElementById('topup-btn').classList.toggle('active', valid);
+}
+let depositInProgress = false;
+async function depositTON() {
+  if (depositInProgress) return;
+  const input = document.getElementById('topup-amount');
+  const amountText = input.value.trim();
   let amountNano;
-  try{amountNano=tonToNano(amountText);}catch(e){alert('Invalid TON amount.');return;}
-  depositInProgress=true;
-  const depositButton=document.getElementById('topup-btn');
-  depositButton.disabled=true;depositButton.textContent='Connecting...';
-  try{
-    const ui=await ensureConnected();
-    if(!checkMainnet())throw new Error('Wrong network');
-    depositButton.textContent='Confirm...';
-    const transaction={validUntil:Math.floor(Date.now()/1000)+600,messages:[{address:WALLET_ADDRESS,amount:amountNano}]};
+  try { amountNano = tonToNano(amountText); } catch (e) { return alert('Invalid TON amount.'); }
+  depositInProgress = true;
+  const btn = document.getElementById('topup-btn');
+  btn.disabled = true; btn.textContent = 'Connecting...';
+  try {
+    const ui = await ensureConnected();
+    if (!checkMainnet()) throw new Error('Wrong network');
+    btn.textContent = 'Confirm...';
+    const transaction = { validUntil: Math.floor(Date.now() / 1000) + 600, messages: [{ address: WALLET_ADDRESS, amount: amountNano }] };
     await ui.sendTransaction(transaction);
-    
     await recordTransaction('deposit', parseFloat(amountText), 'Wallet deposit');
-    
-    txHistory.push({type: 'deposit', amount: parseFloat(amountText), date: new Date().toISOString()});
+    txHistory.push({ type: 'deposit', amount: parseFloat(amountText), date: new Date().toISOString() });
     localStorage.setItem('txHistory', JSON.stringify(txHistory));
     renderHistory();
-    
-    input.value='';
+    input.value = '';
     alert('Deposit submitted. Pending verification.');
-  }catch(e){
-    if(e.message==='Wallet connection cancelled'){alert('Cancelled.');}
-    else{alert('Deposit failed or cancelled.');}
-  }finally{
-    depositInProgress=false;
-    depositButton.disabled=false;depositButton.textContent='Deposit TON';
+  } catch (e) {
+    if (e.message === 'Wallet connection cancelled') alert('Cancelled.');
+    else alert('Deposit failed or cancelled.');
+  } finally {
+    depositInProgress = false;
+    btn.disabled = false; btn.textContent = 'Deposit TON';
     checkAmount();
   }
 }
-
-async function withdrawTON(){
-  const amount=parseFloat(document.getElementById('topup-amount').value);
-  if(!amount||amount<=0)return alert('Enter valid amount');
-  if(balance<amount)return alert('Insufficient balance');
-
+async function withdrawTON() {
+  const amount = parseFloat(document.getElementById('topup-amount').value);
+  if (!amount || amount <= 0) return alert('Enter valid amount');
+  if (!user) return alert('Login first');
   try {
-    const res = await fetch(`/api/withdraw`, {
+    const res = await fetch('/api/withdraw', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        user_id: user.id,
-        amount: amount,
-        wallet_address: tonConnectUI?.account?.address || ''
-      })
+      body: JSON.stringify({ user_id: user.id, amount, wallet_address: tonConnectUI?.account?.address || '' })
     });
     const data = await res.json();
-    if (data.status === 'error') {
-      alert(data.message);
-      return;
-    }
+    if (data.status === 'error') return alert(data.message);
     balance = data.new_balance;
     updateBalance();
-    
-    txHistory.push({type: 'withdraw', amount: amount, date: new Date().toISOString()});
+    txHistory.push({ type: 'withdraw', amount, date: new Date().toISOString() });
     localStorage.setItem('txHistory', JSON.stringify(txHistory));
     renderHistory();
-
-    alert('Withdrawal request submitted for review.');
+    alert('Withdrawal request submitted.');
     document.getElementById('topup-amount').value = '';
-  } catch (e) {
-    alert('Withdrawal failed. Please try again.');
-  }
+  } catch (e) { alert('Withdrawal failed.'); }
 }
+function openSendGift() { alert('Coming soon.'); }
 
-function openSendGift(){alert('Coming soon.');}
-
-/* STARS LOGIC */
+/* ============ STARS ============ */
 const starPackages = [
   { count: 50, original: 0.77, discounted: 0.3 },
   { count: 100, original: 1.54, discounted: 0.9 },
@@ -872,41 +758,20 @@ const starPackages = [
 let selectedStarCount = 50;
 let selectedStarPrice = 0.3;
 let starsPaymentInProgress = false;
-
-const starSvg = `<svg viewBox="0 0 48 48">
-  <defs>
-    <linearGradient id="starGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fff2b0"/>
-      <stop offset="30%" stop-color="#ffd700"/>
-      <stop offset="100%" stop-color="#d97706"/>
-    </linearGradient>
-    <filter id="starGlow">
-      <feGaussianBlur stdDeviation="2" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
-    </filter>
-  </defs>
-  <path d="m24 4 6.2 13 14.3 2-10.4 10.1 2.5 14.3L24 36.7 11.4 43.4 13.9 29.1 3.5 19l14.3-2Z" fill="url(#starGrad)" stroke="#fff2b0" stroke-width="1.5" filter="url(#starGlow)"/>
-  <path d="m24 10 4 9 9 1.2-6.5 6.3 1.5 9-8-4.2-8 4.2 1.5-9-6.5-6.3 9-1.2Z" fill="rgba(255,255,255,0.3)"/>
-</svg>`;
-
+const starSvg = `<svg viewBox="0 0 48 48"><defs><linearGradient id="starGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff2b0"/><stop offset="30%" stop-color="#ffd700"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs><path d="m24 4 6.2 13 14.3 2-10.4 10.1 2.5 14.3L24 36.7 11.4 43.4 13.9 29.1 3.5 19l14.3-2Z" fill="url(#starGrad)" stroke="#fff2b0" stroke-width="1.5"/></svg>`;
 function renderStarsPage() {
   const grid = document.getElementById('stars-grid');
-  grid.innerHTML = starPackages.map((pkg, index) => `
+  grid.innerHTML = starPackages.map(pkg => `
     <div class="star-option ${pkg.count === selectedStarCount ? 'selected' : ''}" onclick="selectStarPackage(${pkg.count}, ${pkg.discounted}, this)">
       <div class="star-visual">${starSvg}</div>
-      <div class="star-count">
-        <span style="font-size:18px;color:#fff;font-weight:800;">${pkg.count}</span>
-        <span>Stars</span>
-      </div>
+      <div class="star-count"><span style="font-size:18px;color:#fff;font-weight:800;">${pkg.count}</span><span>Stars</span></div>
       <div class="star-price">
         <span style="text-decoration:line-through;color:#929daa;font-size:12px;font-weight:500;">${pkg.original} TON</span>
         <span class="ton-price"><svg class="ton-logo" viewBox="0 0 48 48"><use href="#ton-mark"/></svg>${pkg.discounted}</span>
       </div>
-    </div>
-  `).join('');
+    </div>`).join('');
   updateStarsBuyButton();
 }
-
 function renderHomeStars() {
   const track = document.getElementById('home-stars-track');
   const homePackages = starPackages.slice(0, 4);
@@ -914,22 +779,19 @@ function renderHomeStars() {
     <div class="mc-item price-item">
       <div style="width:26px;height:26px;display:flex;">${starSvg}</div>
       <span>${pkg.count}</span>
-    </div>
-  `).join('');
+    </div>`).join('');
   track.innerHTML = itemsHtml + itemsHtml;
 }
-
-function selectStarPackage(count, price, element) {
+function selectStarPackage(count, price, el) {
   selectedStarCount = count;
   selectedStarPrice = price;
-  document.querySelectorAll('#stars-grid .star-option').forEach(el => el.classList.remove('selected'));
-  element.classList.add('selected');
+  document.querySelectorAll('#stars-grid .star-option').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
   updateStarsBuyButton();
 }
-
 function updateStarsBuyButton() {
   const btn = document.getElementById('stars-buy-btn');
-  if(selectedStarCount && selectedStarPrice) {
+  if (selectedStarCount && selectedStarPrice) {
     btn.classList.add('ready');
     btn.textContent = `Buy ${selectedStarCount} Stars (${selectedStarPrice} TON)`;
   } else {
@@ -937,32 +799,24 @@ function updateStarsBuyButton() {
     btn.textContent = 'Buy Stars';
   }
 }
-
 async function buyStars() {
-  if(starsPaymentInProgress) return;
-  if(!selectedStarCount) { alert('Select a package.'); return; }
-  
+  if (starsPaymentInProgress) return;
+  if (!selectedStarCount) return alert('Select a package.');
   let amountNano;
-  try { amountNano = tonToNano(String(selectedStarPrice)); }
-  catch(e) { alert('Invalid amount.'); return; }
-  
+  try { amountNano = tonToNano(String(selectedStarPrice)); } catch (e) { return alert('Invalid amount.'); }
   starsPaymentInProgress = true;
   const btn = document.getElementById('stars-buy-btn');
   btn.disabled = true; btn.textContent = 'Connecting...';
-  
   try {
     const ui = await ensureConnected();
-    if(!checkMainnet()) throw new Error('Wrong network');
-    
+    if (!checkMainnet()) throw new Error('Wrong network');
     btn.textContent = 'Confirm...';
-    const transaction = { validUntil: Math.floor(Date.now()/1000)+600, messages: [{ address: WALLET_ADDRESS, amount: amountNano }] };
+    const transaction = { validUntil: Math.floor(Date.now() / 1000) + 600, messages: [{ address: WALLET_ADDRESS, amount: amountNano }] };
     await ui.sendTransaction(transaction);
-    
     await recordTransaction('purchase', parseFloat(selectedStarPrice), 'Stars: ' + selectedStarCount);
-    
     alert('Payment submitted. Stars will be sent after verification.');
-  } catch(e) {
-    if(e.message === 'Wallet connection cancelled') alert('Cancelled.');
+  } catch (e) {
+    if (e.message === 'Wallet connection cancelled') alert('Cancelled.');
     else alert('Payment failed or cancelled.');
   } finally {
     starsPaymentInProgress = false;
@@ -971,110 +825,75 @@ async function buyStars() {
   }
 }
 
-/* =========================================================
-   GIFTS MARKETPLACE LOGIC
-   ========================================================= */
-const RAILWAY_URL = `/api/gifts`;
-
+/* ============ GIFTS ============ */
+const RAILWAY_URL = '/api/gifts';
 let currentGiftFilter = 'all';
 let selectedGift = null;
-let giftQuantity = 1;
-let liveGifts = [];                 
+let liveGifts = [];
 let filteredGifts = [];
 let displayedCount = 0;
-const BATCH_SIZE = 50;              
-let currentOffset = 0;              
+const BATCH_SIZE = 50;
+let currentOffset = 0;
 let isLoadingMore = false;
-let hasMoreGifts = true;            
+let hasMoreGifts = true;
 let giftsObserver = null;
 
 async function fetchNextPageFromServer() {
-  if (isLoadingMore || !hasMoreGifts) return false;
+  if (isLoadingMore || !hasMoreGifts) return { success: false };
   isLoadingMore = true;
   try {
     const url = `${RAILWAY_URL}?offset=${currentOffset}&limit=${BATCH_SIZE}`;
     const response = await fetch(url);
     const data = await response.json();
-    
-    if (data.status !== "success" || !Array.isArray(data.data)) {
-      throw new Error(data.message || 'Failed to load gifts');
-    }
-
+    if (data.status !== 'success' || !Array.isArray(data.data)) throw new Error(data.message || 'Failed to load gifts');
     const newGifts = data.data.map(gift => ({
-      id: gift.name + (gift.link || Math.random()),  
+      id: gift.name + (gift.link || Math.random()),
       name: gift.name || 'Gift',
       price: gift.price,
       image: gift.image_url || '',
       link: gift.link || '',
       bg_color: gift.bg_color || '#1c1c1e',
-      popularity: Math.random() * 100,
-      stock: 100
+      popularity: Math.random() * 100
     }));
-
-    if (newGifts.length === 0) {
-      hasMoreGifts = false;
-      isLoadingMore = false;
-      return false;
-    }
-
+    if (newGifts.length === 0) { hasMoreGifts = false; isLoadingMore = false; return { success: true, empty: true }; }
     const existingLinks = new Set(liveGifts.map(g => g.link));
     const uniqueNew = newGifts.filter(g => !existingLinks.has(g.link));
-    
     liveGifts = liveGifts.concat(uniqueNew);
     currentOffset += BATCH_SIZE;
-
-    if (newGifts.length < BATCH_SIZE) {
-      hasMoreGifts = false;
-    }
-
+    if (newGifts.length < BATCH_SIZE) hasMoreGifts = false;
     isLoadingMore = false;
-    return true;
+    return { success: true };
   } catch (e) {
-    console.error('Error fetching gifts page:', e);
+    console.error('Error fetching gifts:', e);
     isLoadingMore = false;
-    return false;
+    return { success: false, error: e.message };
   }
 }
-
 function applyGiftFilter(filter) {
   currentGiftFilter = filter;
   filteredGifts = [...liveGifts];
-  
-  if (filter === 'popular') {
-    filteredGifts.sort((a, b) => b.popularity - a.popularity);
-  } else if (filter === 'cheap') {
-    filteredGifts.sort((a, b) => a.price - b.price);
-  }
+  if (filter === 'popular') filteredGifts.sort((a, b) => b.popularity - a.popularity);
+  else if (filter === 'cheap') filteredGifts.sort((a, b) => a.price - b.price);
 }
-
 function createGiftCardHTML(gift) {
   const realLink = gift.link || `https://t.me/nft/${gift.name.replace(/ /g, '').replace(/'/g, '')}`;
   const originalPrice = Number(gift.price) || 0;
-  const discountedPrice = (originalPrice * 0.47).toFixed(2);  
-  
+  const discountedPrice = (originalPrice * 0.47).toFixed(2);
   return `
     <div class="gift-card" onclick="openGiftModal('${gift.id}')">
-      <div class="gift-image-wrapper" style="background: ${gift.bg_color || '#1c1c1e'};">
+      <div class="gift-image-wrapper" style="background: ${gift.bg_color};">
         <div style="position:absolute;top:8px;left:8px;background:#ef4444;color:#fff;font-size:11px;font-weight:800;padding:3px 7px;border-radius:8px;z-index:2;">-53%</div>
-        <img src="${gift.image}" alt="${gift.name}" 
-             loading="lazy" 
-             decoding="async"
-             data-retry="0"
-             onerror="retryGiftImage(this)">
+        <img src="${gift.image}" alt="${gift.name}" loading="lazy" onerror="retryGiftImage(this)">
       </div>
-      
       <div class="gift-card-title">${gift.name}</div>
-      
-      <div style="margin-bottom: 6px; margin-top: 2px;">
-        <a href="${realLink}" target="_blank" onclick="event.stopPropagation()" style="color: #60aaf5; font-size: 12px; text-decoration: none; display: inline-block; font-weight: 600;">↗ View in Telegram</a>
+      <div style="margin-bottom:6px;margin-top:2px;">
+        <a href="${realLink}" target="_blank" onclick="event.stopPropagation()" style="color:#60aaf5;font-size:12px;text-decoration:none;display:inline-block;font-weight:600;">↗ View in Telegram</a>
       </div>
-
       <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
         <span style="font-size:12px;color:#71717a;text-decoration:line-through;">${originalPrice}</span>
         <span style="font-size:15px;font-weight:800;color:#22c55e;">${discountedPrice}</span>
         <svg class="ton-logo" style="width:14px;height:14px;" viewBox="0 0 48 48"><use href="#ton-mark"/></svg>
       </div>
-
       <div class="gift-card-actions" onclick="event.stopPropagation()">
         <button class="gift-price-btn" onclick="openGiftModal('${gift.id}')" style="background:linear-gradient(135deg,#22c55e,#16a34a);">
           ${discountedPrice} <svg class="ton-logo" viewBox="0 0 48 48"><use href="#ton-mark"/></svg>
@@ -1083,109 +902,76 @@ function createGiftCardHTML(gift) {
           <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
         </button>
       </div>
-    </div>
-  `;
+    </div>`;
 }
-
 function retryGiftImage(img) {
   let retry = parseInt(img.dataset.retry || '0');
-  if (retry >= 2) {
-    const card = img.closest('.gift-card');
-    if (card) {
-      card.style.transition = 'opacity 0.3s, transform 0.3s';
-      card.style.opacity = '0';
-      card.style.transform = 'scale(0.9)';
-      setTimeout(() => card.remove(), 300);
-    }
-    return;
-  }
+  if (retry >= 2) { const card = img.closest('.gift-card'); if (card) card.remove(); return; }
   img.dataset.retry = retry + 1;
-  img.style.opacity = '0.4';
-  
-  const delay = 900 + (retry * 700);
   setTimeout(() => {
-    try {
-      const base = img.src.split('?')[0];
-      img.src = base + (base.includes('?') ? '&' : '?') + 't=' + Date.now();
-      img.style.opacity = '1';
-    } catch(e) {}
-  }, delay);
+    const base = img.src.split('?')[0];
+    img.src = base + '?t=' + Date.now();
+  }, 900 + retry * 700);
 }
-
 function appendNextBatch() {
   if (isLoadingMore) return;
   const oldLoader = document.getElementById('gifts-loader');
   if (oldLoader) oldLoader.remove();
   const grid = document.getElementById('gifts-grid');
-  
   if (displayedCount < filteredGifts.length) {
     const nextBatch = filteredGifts.slice(displayedCount, displayedCount + BATCH_SIZE);
-    const html = nextBatch.map(createGiftCardHTML).join('');
-    grid.insertAdjacentHTML('beforeend', html);
+    grid.insertAdjacentHTML('beforeend', nextBatch.map(createGiftCardHTML).join(''));
     displayedCount += nextBatch.length;
   }
-  
   if (hasMoreGifts || displayedCount < filteredGifts.length) {
     grid.insertAdjacentHTML('beforeend', `
-      <div id="gifts-loader" style="grid-column: 1 / -1; text-align: center; padding: 28px 20px; color: #888;">
+      <div id="gifts-loader" style="grid-column:1/-1;text-align:center;padding:28px 20px;color:#888;">
         <div style="display:inline-block;width:26px;height:26px;border:3px solid #333;border-top-color:#8b5cf6;border-radius:50%;animation:spin 0.75s linear infinite;"></div>
         <div style="margin-top:10px;font-size:13px;">Loading more gifts...</div>
-      </div>
-    `);
+      </div>`);
     setupGiftsObserver();
   }
 }
-
 function setupGiftsObserver() {
-  if (giftsObserver) {
-    giftsObserver.disconnect();
-    giftsObserver = null;
-  }
+  if (giftsObserver) giftsObserver.disconnect();
   const loader = document.getElementById('gifts-loader');
   if (!loader) return;
-  giftsObserver = new IntersectionObserver(async (entries) => {
+  giftsObserver = new IntersectionObserver(async entries => {
     if (entries[0].isIntersecting && !isLoadingMore) {
       if (hasMoreGifts) {
-        const gotNew = await fetchNextPageFromServer();
-        if (gotNew) {
-          applyGiftFilter(currentGiftFilter);
-        }
+        const res = await fetchNextPageFromServer();
+        if (res.success) applyGiftFilter(currentGiftFilter);
       }
       appendNextBatch();
     }
   }, { root: null, rootMargin: '400px', threshold: 0.01 });
   giftsObserver.observe(loader);
 }
-
 async function renderGifts(filter = 'all') {
   const grid = document.getElementById('gifts-grid');
-  liveGifts = [];
-  filteredGifts = [];
-  displayedCount = 0;
-  currentOffset = 0;
-  hasMoreGifts = true;
-  isLoadingMore = false;
-  
-  if (giftsObserver) {
-    giftsObserver.disconnect();
-    giftsObserver = null;
-  }
-  
-  grid.innerHTML = '<div style="text-align:center; padding: 40px 20px; color: #888; grid-column: 1/-1;">Loading gifts...</div>';
-  const ok = await fetchNextPageFromServer();
-  
-  if (!ok || liveGifts.length === 0) {
-    grid.innerHTML = '<div style="text-align:center; padding: 40px; color: #ff6b6b; grid-column: 1/-1;">Failed to load gifts or no gifts found.</div>';
+  liveGifts = []; filteredGifts = []; displayedCount = 0; currentOffset = 0; hasMoreGifts = true; isLoadingMore = false;
+  if (giftsObserver) { giftsObserver.disconnect(); giftsObserver = null; }
+  grid.innerHTML = '<div style="text-align:center;padding:40px 20px;color:#888;grid-column:1/-1;">Loading gifts...</div>';
+  const result = await fetchNextPageFromServer();
+  if (!result.success) {
+    grid.innerHTML = `
+      <div style="text-align:center;padding:40px 20px;color:#ff6b6b;grid-column:1/-1;">
+        <div style="font-size:16px;font-weight:700;margin-bottom:10px;">Failed to load gifts</div>
+        <div style="font-size:13px;color:#aaa;margin-bottom:20px;">${result.error || 'Unknown error'}</div>
+        <button onclick="renderGifts('${filter}')" style="background:#8b5cf6;color:#fff;border:none;padding:12px 24px;border-radius:12px;font-weight:700;cursor:pointer;">Try Again</button>
+      </div>`;
     return;
   }
-  
+  if (liveGifts.length === 0) {
+    grid.innerHTML = '<div style="text-align:center;padding:40px;color:#ff6b6b;grid-column:1/-1;">No gifts found.</div>';
+    return;
+  }
   applyGiftFilter(filter);
   grid.innerHTML = '';
   appendNextBatch();
 }
-
 function filterGifts(type, btnElement) {
-  document.querySelectorAll('#gifts-filters .filter-btn').forEach(btn => btn.classList.remove('active'));
+  document.querySelectorAll('#gifts-filters .filter-btn').forEach(b => b.classList.remove('active'));
   btnElement.classList.add('active');
   applyGiftFilter(type);
   const grid = document.getElementById('gifts-grid');
@@ -1193,7 +979,6 @@ function filterGifts(type, btnElement) {
   displayedCount = 0;
   appendNextBatch();
 }
-
 function renderHomeGifts() {
   const track = document.getElementById('home-gifts-track');
   const dummyGifts = [
@@ -1201,94 +986,61 @@ function renderHomeGifts() {
     { image: 'https://i.ibb.co/jv4RXf4x/IMG-1166.jpg' },
     { image: 'https://i.ibb.co/Cp5KCVbp/IMG-1168.jpg' }
   ];
-  const itemsHtml = dummyGifts.map(gift => `
-    <div class="mc-item" style="padding:0;overflow:hidden">
-      <img src="${gift.image}">
-    </div>
-  `).join('');
+  const itemsHtml = dummyGifts.map(g => `<div class="mc-item" style="padding:0;overflow:hidden"><img src="${g.image}"></div>`).join('');
   track.innerHTML = itemsHtml + itemsHtml;
 }
-
 function openGiftModal(giftId) {
   selectedGift = liveGifts.find(g => g.id == giftId);
   if (!selectedGift) return;
-  giftQuantity = 1; 
   document.getElementById('modal-gift-preview').style.background = selectedGift.bg_color;
-  document.getElementById('modal-gift-preview').innerHTML = `<img src="${selectedGift.image}" alt="${selectedGift.name}" onerror="retryGiftImage(this)">`;
+  document.getElementById('modal-gift-preview').innerHTML = `<img src="${selectedGift.image}" alt="${selectedGift.name}">`;
   document.getElementById('modal-gift-name').textContent = selectedGift.name;
-  const realLink = selectedGift.link || `https://t.me/nft/${selectedGift.name.replace(/ /g, '').replace(/'/g, '')}`;
+  const realLink = selectedGift.link || `https://t.me/nft/${selectedGift.name.replace(/ /g, '')}`;
   const linkEl = document.getElementById('modal-gift-link');
-  if (realLink) {
-      linkEl.href = realLink;
-      linkEl.style.display = 'inline-block';
-  } else {
-      linkEl.style.display = 'none';
-  }
+  if (realLink) { linkEl.href = realLink; linkEl.style.display = 'inline-block'; }
+  else linkEl.style.display = 'none';
   updateGiftModalTotal();
   document.getElementById('gift-modal').classList.add('active');
 }
-
 function closeGiftModal(event) {
   if (event && event.target !== event.currentTarget) return;
   document.getElementById('gift-modal').classList.remove('active');
   selectedGift = null;
 }
-
 function updateGiftModalTotal() {
   if (!selectedGift) return;
   const original = Number(selectedGift.price) || 0;
-  const discounted = (original * 0.47).toFixed(2);  
+  const discounted = (original * 0.47).toFixed(2);
   document.getElementById('modal-total-price').innerHTML = `
     <span style="font-size:14px;color:#71717a;text-decoration:line-through;margin-right:8px;">${original}</span>
     <svg class="ton-logo" viewBox="0 0 48 48"><use href="#ton-mark"/></svg>
-    ${discounted}
-  `;
+    ${discounted}`;
 }
-
 async function buyGift() {
   if (!selectedGift) return;
-  const totalPrice = (Number(selectedGift.price) * 0.47).toFixed(2);  
+  const totalPrice = (Number(selectedGift.price) * 0.47).toFixed(2);
   let amountNano;
-  try {
-    amountNano = tonToNano(totalPrice);
-  } catch (e) {
-    alert('Invalid amount.');
-    return;
-  }
-  const buyBtn = document.getElementById('buy-gift-btn');
-  buyBtn.disabled = true;
-  buyBtn.textContent = 'Connecting Wallet...';
+  try { amountNano = tonToNano(totalPrice); } catch (e) { return alert('Invalid amount.'); }
+  const btn = document.getElementById('buy-gift-btn');
+  btn.disabled = true; btn.textContent = 'Connecting Wallet...';
   try {
     const ui = await ensureConnected();
     if (!checkMainnet()) throw new Error('Wrong network');
-    buyBtn.textContent = 'Confirm in Tonkeeper...';
-    const transaction = {
-      validUntil: Math.floor(Date.now() / 1000) + 600,
-      messages: [{ address: WALLET_ADDRESS, amount: amountNano }]
-    };
+    btn.textContent = 'Confirm in Tonkeeper...';
+    const transaction = { validUntil: Math.floor(Date.now() / 1000) + 600, messages: [{ address: WALLET_ADDRESS, amount: amountNano }] };
     await ui.sendTransaction(transaction);
-    
     await recordTransaction('purchase', parseFloat(totalPrice), 'Gift: ' + selectedGift.name);
-
-    alert(`✅ Payment submitted!\n\nGift: ${selectedGift.name}\nTotal: ${totalPrice} TON\n\nYour order is pending verification.`);
+    alert(`✅ Payment submitted!\n\nGift: ${selectedGift.name}\nTotal: ${totalPrice} TON\n\nPending verification.`);
     closeGiftModal();
   } catch (e) {
-    if (e.message === 'Wallet connection cancelled') {
-      alert('Cancelled.');
-    } else {
-      alert('Payment failed or cancelled.');
-    }
+    if (e.message === 'Wallet connection cancelled') alert('Cancelled.');
+    else alert('Payment failed or cancelled.');
   } finally {
-    buyBtn.disabled = false;
-    buyBtn.textContent = 'Buy Gift';
+    btn.disabled = false; btn.textContent = 'Buy Gift';
   }
 }
 
-/* =========================================================
-   INVITE LOGIC
-   ========================================================= */
-let invitedUsers = JSON.parse(localStorage.getItem('invited_users') || '[]');
-
+/* ============ INVITE ============ */
 function renderInvitePage() {
   const idEl = document.getElementById('my-invite-id');
   const userEl = document.getElementById('my-invite-username');
@@ -1296,7 +1048,6 @@ function renderInvitePage() {
   const linkDisplay = document.getElementById('my-link-display');
   const listEl = document.getElementById('invited-list');
   const listCountEl = document.getElementById('invite-list-count');
-
   if (user && user.id) {
     idEl.textContent = user.id;
     userEl.textContent = user.username ? '@' + user.username : 'No username';
@@ -1304,89 +1055,40 @@ function renderInvitePage() {
     if (listCountEl) listCountEl.textContent = invitedUsers.length + ' people';
     linkDisplay.textContent = `https://t.me/NftsHubbot?start=ref_${user.id}`;
   } else {
-    idEl.textContent = '-';
-    userEl.textContent = '-';
-    countEl.textContent = '0';
+    idEl.textContent = '-'; userEl.textContent = '-'; countEl.textContent = '0';
     if (listCountEl) listCountEl.textContent = '0 people';
   }
-
   if (listEl) {
     if (invitedUsers.length === 0) {
       listEl.innerHTML = '<div style="color:#71717a;font-size:13px;text-align:center;padding:20px;background:#1c1c24;border-radius:12px">No one invited yet</div>';
     } else {
       listEl.innerHTML = invitedUsers.map((u, i) => `
-        <div style="background:#1c1c24;border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:12px;border:1px solid rgba(255,255,255,0.04)">
-          <div style="width:28px;height:28px;border-radius:50%;background:#2c2c2e;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#8e8e93;flex-shrink:0">${i+1}</div>
+        <div style="background:#1c1c24;border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:12px;">
+          <div style="width:28px;height:28px;border-radius:50%;background:#2c2c2e;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#8e8e93;flex-shrink:0">${i + 1}</div>
           <div style="flex:1;min-width:0">
-            <div style="font-weight:600;font-family:monospace;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${u.id}</div>
+            <div style="font-weight:600;font-family:monospace;font-size:13px;">${u.id}</div>
             <div style="font-size:12px;color:#60aaf5;margin-top:2px">${u.username || 'Unknown'}</div>
           </div>
-          <div style="font-size:11px;color:#71717a;white-space:nowrap">${u.date ? new Date(u.date).toLocaleDateString() : ''}</div>
-        </div>
-      `).join('');
+        </div>`).join('');
     }
   }
 }
-
 function shareInviteLink() {
   const link = document.getElementById('my-link-display').textContent;
   if (link && link.startsWith('https://')) {
-    const shareUrl = 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent('Join NFT Store with my invite link and earn rewards!');
-    window.open(shareUrl, '_blank');
-  } else {
-    alert('Invite link is not configured yet.');
-  }
+    const url = 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent('Join NFT Store!');
+    window.open(url, '_blank');
+  } else alert('Invite link not configured.');
 }
-
 function copyInviteLink() {
   const link = document.getElementById('my-link-display').textContent;
-  if (link && link.startsWith('https://') && navigator.clipboard) {
-    navigator.clipboard.writeText(link)
-      .then(() => alert('Invite link copied'))
-      .catch(() => alert('Could not copy invite link'));
-  } else {
-    alert('Invite link is not configured yet.');
-  }
+  if (link && navigator.clipboard) {
+    navigator.clipboard.writeText(link).then(() => alert('Copied')).catch(() => alert('Copy failed'));
+  } else alert('Invite link not configured.');
 }
 renderInvitePage();
 
-/* =========================================================
-   BLACK FRIDAY COUNTDOWN
-   ========================================================= */
-const FIXED_END_TIME = new Date("2026-11-28T23:59:59+00:00").getTime();
-
-function initBlackFridayTimer() {
-  const interval = setInterval(() => {
-    const now = new Date().getTime();
-    const diff = FIXED_END_TIME - now;
-
-    if (diff <= 0) {
-      clearInterval(interval);
-      const banner = document.getElementById('black-friday-banner');
-      if (banner) banner.innerHTML = '<div style="font-size:16px;font-weight:700;color:#f87171;">Black Friday has ended</div>';
-      return;
-    }
-
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-    const d = document.getElementById('bf-days');
-    const h = document.getElementById('bf-hours');
-    const m = document.getElementById('bf-mins');
-    const s = document.getElementById('bf-secs');
-    
-    if (d) d.textContent = String(days).padStart(2, '0');
-    if (h) h.textContent = String(hours).padStart(2, '0');
-    if (m) m.textContent = String(minutes).padStart(2, '0');
-    if (s) s.textContent = String(seconds).padStart(2, '0');
-
-  }, 1000);
-}
-initBlackFridayTimer();
-
-/* INITIALIZATION */
+/* ============ INIT ============ */
 updateBalance();
 renderHistory();
 renderPremiumHistory();
@@ -1394,7 +1096,7 @@ checkAmount();
 renderStarsPage();
 renderHomeStars();
 renderHomeGifts();
-initTonConnect().catch(error=>console.error(error));
+initTonConnect().catch(e => console.error(e));
 </script>
 </body>
 </html>
