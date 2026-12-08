@@ -1,20 +1,17 @@
 import os
 import time
-import json
 import sqlite3
 import httpx
 from typing import Optional
-from fastapi import FastAPI, Request, HTTPException
-from fastapi.responses import JSONResponse, FileResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
-# ---------- Config (از Railway Variables ست کن) ----------
+# ---------- Config ----------
 PORTALS_TOKEN = os.getenv("PORTALS_TOKEN", "")
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
 YOUR_CHAT_ID = os.getenv("YOUR_CHAT_ID", "")
 DB_PATH = os.getenv("DB_PATH", "data.db")
-ADMIN_ID = int(os.getenv("ADMIN_ID", "6973598061"))
 
 # ---------- DB ----------
 def db():
@@ -55,7 +52,6 @@ def init_db():
 
 init_db()
 
-# ---------- App ----------
 app = FastAPI(title="Gift API")
 
 @app.get("/health")
@@ -93,7 +89,6 @@ async def login(body: LoginBody):
                 (body.username, body.first_name, body.user_id)
             )
         row = c.execute("SELECT * FROM users WHERE user_id=?", (body.user_id,)).fetchone()
-
         invited = c.execute(
             "SELECT user_id, username FROM users WHERE referrer_id=?",
             (body.user_id,)
@@ -129,7 +124,6 @@ async def record_tx(body: TxBody):
             )
         row = c.execute("SELECT balance, can_withdraw FROM users WHERE user_id=?", (body.user_id,)).fetchone()
 
-    # اطلاع به ادمین در تلگرام
     if TELEGRAM_BOT_TOKEN and YOUR_CHAT_ID:
         try:
             async with httpx.AsyncClient(timeout=10) as client:
@@ -188,29 +182,28 @@ async def withdraw(body: WithdrawBody):
 
     return {"status": "success", "new_balance": new_balance}
 
-# ---------- Gifts (از Portals API) ----------
-CACHE_TTL = 300  # 5 min
+# ---------- Gifts (با مدیریت خطای کامل) ----------
+CACHE_TTL = 300
 
 @app.get("/api/gifts")
 async def gifts(offset: int = 0, limit: int = 50):
-    # کش
+    # 1. بررسی کش
     with db() as c:
         last = c.execute("SELECT MAX(fetched_at) AS t FROM gifts_cache").fetchone()
         now = int(time.time())
         if last and last["t"] and now - last["t"] < CACHE_TTL:
-            rows = c.execute(
-                "SELECT name, price, image_url, link, bg_color FROM gifts_cache"
-            ).fetchall()
+            rows = c.execute("SELECT name, price, image_url, link, bg_color FROM gifts_cache").fetchall()
             data = [dict(r) for r in rows]
             return {"status": "success", "data": data[offset:offset+limit]}
 
-    # fetch از Portals
+    # 2. اگر توکن نداری، لیست خالی برگردان
     if not PORTALS_TOKEN:
-        # اگر توکن نیست، لیست خالی برگردون (تا فرانت خطای شبکه نده)
         return {"status": "success", "data": []}
 
+    # 3. دریافت از پورتالز
     try:
         async with httpx.AsyncClient(timeout=20) as client:
+            # اگر آدرس API پورتالز متفاوت است، اینجا تغییر بده
             resp = await client.get(
                 "https://portals.tools/api/gifts",
                 headers={"Authorization": f"Bearer {PORTALS_TOKEN}"}
@@ -218,11 +211,14 @@ async def gifts(offset: int = 0, limit: int = 50):
             resp.raise_for_status()
             payload = resp.json()
     except Exception as e:
-        return JSONResponse(
-            {"status": "error", "message": f"Portals fetch failed: {e}"},
-            status_code=502
-        )
+        print(f"Portals Error: {e}")
+        # در صورت خطا، کش قبلی را برمی‌گردانیم تا کرش نکند
+        with db() as c:
+            rows = c.execute("SELECT name, price, image_url, link, bg_color FROM gifts_cache").fetchall()
+            data = [dict(r) for r in rows]
+        return {"status": "success", "data": data[offset:offset+limit]}
 
+    # 4. پردازش دیتا
     items = payload if isinstance(payload, list) else payload.get("data", [])
     normalized = []
     for g in items:
@@ -234,17 +230,18 @@ async def gifts(offset: int = 0, limit: int = 50):
             "bg_color": g.get("bg_color") or "#1c1c1e",
         })
 
-    with db() as c:
-        c.execute("DELETE FROM gifts_cache")
-        c.executemany(
-            "INSERT INTO gifts_cache (name, price, image_url, link, bg_color, fetched_at) VALUES (?,?,?,?,?,?)",
-            [(g["name"], g["price"], g["image_url"], g["link"], g["bg_color"], int(time.time())) for g in normalized]
-        )
+    # 5. ذخیره در دیتابیس
+    if normalized:
+        with db() as c:
+            c.execute("DELETE FROM gifts_cache")
+            c.executemany(
+                "INSERT INTO gifts_cache (name, price, image_url, link, bg_color, fetched_at) VALUES (?,?,?,?,?,?)",
+                [(g["name"], g["price"], g["image_url"], g["link"], g["bg_color"], int(time.time())) for g in normalized]
+            )
 
     return {"status": "success", "data": normalized[offset:offset+limit]}
 
-# ---------- Static frontend ----------
-# index.html باید کنار main.py باشه
+# ---------- Static ----------
 @app.get("/")
 async def root():
     return FileResponse("index.html")
@@ -252,7 +249,3 @@ async def root():
 @app.get("/tonconnect-manifest.json")
 async def manifest():
     return FileResponse("tonconnect-manifest.json")
-
-# هر فایل استاتیک دیگه‌ای (icon.png و ...)
-if os.path.isdir("static"):
-    app.mount("/static", StaticFiles(directory="static"), name="static")
