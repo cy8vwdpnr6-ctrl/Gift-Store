@@ -855,7 +855,7 @@ async function fetchNextPageFromServer() {
       link: gift.link || '',
       bg_color: gift.bg_color || '#1c1c1e',
       popularity: Math.random() * 100
-    })).filter(g => g.image); // فقط مواردی که عکس دارند
+    })).filter(g => g.image);
 
     if (newGifts.length === 0) { hasMoreGifts = false; isLoadingMore = false; return { success: true, empty: true }; }
     const existingLinks = new Set(liveGifts.map(g => g.link));
