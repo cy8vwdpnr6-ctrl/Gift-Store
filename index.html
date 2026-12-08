@@ -846,15 +846,18 @@ async function fetchNextPageFromServer() {
     const response = await fetch(url);
     const data = await response.json();
     if (data.status !== 'success' || !Array.isArray(data.data)) throw new Error(data.message || 'Failed to load gifts');
+    
+    // فیلتر کردن و امن سازی دیتا
     const newGifts = data.data.map(gift => ({
-      id: gift.name + (gift.link || Math.random()),
+      id: (gift.name || 'Gift') + (gift.link || Math.random()),
       name: gift.name || 'Gift',
-      price: gift.price,
+      price: Number(gift.price) || 0,
       image: gift.image_url || '',
       link: gift.link || '',
       bg_color: gift.bg_color || '#1c1c1e',
       popularity: Math.random() * 100
-    }));
+    })).filter(g => g.image); // فقط مواردی که عکس دارند
+
     if (newGifts.length === 0) { hasMoreGifts = false; isLoadingMore = false; return { success: true, empty: true }; }
     const existingLinks = new Set(liveGifts.map(g => g.link));
     const uniqueNew = newGifts.filter(g => !existingLinks.has(g.link));
@@ -876,9 +879,11 @@ function applyGiftFilter(filter) {
   else if (filter === 'cheap') filteredGifts.sort((a, b) => a.price - b.price);
 }
 function createGiftCardHTML(gift) {
-  const realLink = gift.link || `https://t.me/nft/${gift.name.replace(/ /g, '').replace(/'/g, '')}`;
+  const safeName = String(gift.name || 'Gift').replace(/'/g, '').replace(/ /g, '');
+  const realLink = gift.link || `https://t.me/nft/${safeName}`;
   const originalPrice = Number(gift.price) || 0;
   const discountedPrice = (originalPrice * 0.47).toFixed(2);
+  
   return `
     <div class="gift-card" onclick="openGiftModal('${gift.id}')">
       <div class="gift-image-wrapper" style="background: ${gift.bg_color};">
@@ -992,13 +997,17 @@ function renderHomeGifts() {
 function openGiftModal(giftId) {
   selectedGift = liveGifts.find(g => g.id == giftId);
   if (!selectedGift) return;
+  const safeName = String(selectedGift.name || 'Gift').replace(/'/g, '').replace(/ /g, '');
+  const realLink = selectedGift.link || `https://t.me/nft/${safeName}`;
+
   document.getElementById('modal-gift-preview').style.background = selectedGift.bg_color;
-  document.getElementById('modal-gift-preview').innerHTML = `<img src="${selectedGift.image}" alt="${selectedGift.name}">`;
+  document.getElementById('modal-gift-preview').innerHTML = `<img src="${selectedGift.image}" alt="${selectedGift.name}" onerror="retryGiftImage(this)">`;
   document.getElementById('modal-gift-name').textContent = selectedGift.name;
-  const realLink = selectedGift.link || `https://t.me/nft/${selectedGift.name.replace(/ /g, '')}`;
+  
   const linkEl = document.getElementById('modal-gift-link');
   if (realLink) { linkEl.href = realLink; linkEl.style.display = 'inline-block'; }
   else linkEl.style.display = 'none';
+  
   updateGiftModalTotal();
   document.getElementById('gift-modal').classList.add('active');
 }
